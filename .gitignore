@@ -1,0 +1,10 @@
+# Dépendances installées par npm
+node_modules
+# Résultat du build de production
+dist
+# Rapports et résultats des tests Playwright
+playwright-report
+test-results
+# Fichiers système et journaux
+.DS_Store
+*.log

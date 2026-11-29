@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "Le Petit Prince",
+    "author": "Antoine de Saint-Exupéry",
+    "category": "Roman",
+    "year": 1943,
+    "available": true,
+    "cover": "/covers/petit-prince.svg",
+    "summary": "Un aviateur échoué dans le désert rencontre un petit prince."
+  },
+  {
+    "id": 2,
+    "title": "Germinal",
+    "author": "Émile Zola",
+    "category": "Roman",
+    "year": 1885,
+    "available": false,
+    "cover": "/covers/germinal.svg",
+    "summary": "La grève des mineurs dans le nord de la France au XIXe siècle."
+  },
+  {
+    "id": 3,
+    "title": "Les Misérables",
+    "author": "Victor Hugo",
+    "category": "Roman",
+    "year": 1862,
+    "available": true,
+    "cover": "/covers/les-miserables.svg",
+    "summary": "Le destin de Jean Valjean, ancien forçat en quête de rédemption."
+  },
+  {
+    "id": 4,
+    "title": "L'Étranger",
+    "author": "Albert Camus",
+    "category": "Roman",
+    "year": 1942,
+    "available": true,
+    "cover": "/covers/l-etranger.svg",
+    "summary": "Meursault, indifférent au monde, est confronté à l'absurde."
+  },
+  {
+    "id": 5,
+    "title": "Le Rouge et le Noir",
+    "author": "Stendhal",
+    "category": "Roman",
+    "year": 1830,
+    "available": false,
+    "cover": "/covers/le-rouge-et-le-noir.svg",
+    "summary": "L'ascension sociale et les ambitions de Julien Sorel."
+  },
+  {
+    "id": 6,
+    "title": "Alice au pays des merveilles",
+    "author": "Lewis Carroll",
+    "category": "Jeunesse",
+    "year": 1865,
+    "available": true,
+    "cover": "/covers/alice.svg",
+    "summary": "Alice suit un lapin blanc et découvre un monde extravagant."
+  },
+  {
+    "id": 7,
+    "title": "Le Livre de la jungle",
+    "author": "Rudyard Kipling",
+    "category": "Jeunesse",
+    "year": 1894,
+    "available": true,
+    "cover": "/covers/livre-de-la-jungle.svg",
+    "summary": "Mowgli, enfant élevé par les loups, grandit dans la jungle."
+  },
+  {
+    "id": 8,
+    "title": "Pinocchio",
+    "author": "Carlo Collodi",
+    "category": "Jeunesse",
+    "year": 1883,
+    "available": false,
+    "cover": "/covers/pinocchio.svg",
+    "summary": "Une marionnette de bois rêve de devenir un vrai petit garçon."
+  },
+  {
+    "id": 9,
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "category": "Documentaire",
+    "year": 2011,
+    "available": true,
+    "cover": "/covers/sapiens.svg",
+    "summary": "Une brève histoire de l'humanité, des chasseurs-cueilleurs à aujourd'hui."
+  },
+  {
+    "id": 10,
+    "title": "Une brève histoire du temps",
+    "author": "Stephen Hawking",
+    "category": "Documentaire",
+    "year": 1988,
+    "available": true,
+    "cover": "/covers/breve-histoire-du-temps.svg",
+    "summary": "Une introduction accessible à la cosmologie et aux trous noirs."
+  },
+  {
+    "id": 11,
+    "title": "Printemps silencieux",
+    "author": "Rachel Carson",
+    "category": "Documentaire",
+    "year": 1962,
+    "available": false,
+    "cover": "/covers/printemps-silencieux.svg",
+    "summary": "Un livre fondateur sur les effets des pesticides sur l'environnement."
+  },
+  {
+    "id": 12,
+    "title": "Le Deuxième Sexe",
+    "author": "Simone de Beauvoir",
+    "category": "Documentaire",
+    "year": 1949,
+    "available": true,
+    "cover": "/covers/le-deuxieme-sexe.svg",
+    "summary": "Une analyse de la condition des femmes dans la société."
+  }
+]

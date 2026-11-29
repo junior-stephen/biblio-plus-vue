@@ -1,0 +1,59 @@
+/* Design tokens : toutes les valeurs visuelles du site sont centralisées ici */
+:root { /* Les variables sont déclarées sur la racine du document */
+  /* ---------- Couleurs ---------- */
+  --color-ink: #1a1f45; /* Indigo très foncé : texte, en-têtes, bandes sombres */
+  --color-primary: #2c3a8c; /* Indigo d'action : boutons et liens */
+  --color-primary-hover: #222e74; /* Indigo d'action au survol */
+  --color-primary-contrast: #ffffff; /* Texte lisible sur fond indigo */
+  --color-accent: #f2b233; /* Jaune safran : accent sur fonds sombres */
+  --color-accent-hover: #ffc656; /* Jaune safran au survol */
+  --color-accent-contrast: #1a1f45; /* Texte lisible sur fond safran */
+  --color-bg: #f5f6fa; /* Fond général de la page (papier froid) */
+  --color-surface: #ffffff; /* Fond des zones claires en relief */
+  --color-surface-alt: #eceef6; /* Fond secondaire (puces, pastilles) */
+  --color-text: #1a1f45; /* Texte courant */
+  --color-muted: #4b5275; /* Texte secondaire (contraste supérieur à 4,5:1) */
+  --color-border: #d3d7e6; /* Séparateurs discrets */
+  --color-border-strong: #7b819f; /* Bordures des champs (contraste supérieur à 3:1) */
+  --color-ok: #17673f; /* Vert « disponible » sur fond clair */
+  --color-ok-bg: #e2f2e9; /* Fond des messages de réussite */
+  --color-danger: #a8271d; /* Rouge « emprunté » et erreurs sur fond clair */
+  --color-danger-bg: #fbe8e6; /* Fond des messages d'erreur */
+  --color-on-dark: #ffffff; /* Texte sur fond sombre */
+  --color-on-dark-muted: #c5c9e4; /* Texte secondaire sur fond sombre */
+  --color-ok-on-dark: #7ee0a8; /* Vert « disponible » sur fond sombre */
+  --color-danger-on-dark: #ffa89f; /* Rouge « emprunté » sur fond sombre */
+  --color-line-on-dark: #3a4072; /* Séparateurs sur fond sombre */
+
+  /* ---------- Typographie ---------- */
+  --font-display: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, 'Iowan Old Style', Georgia, serif; /* Empattement « livre » pour les titres */
+  --font-base: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; /* Police système pour le texte */
+  --fs-sm: 0.875rem; /* Petit texte */
+  --fs-md: 1rem; /* Texte courant */
+  --fs-lg: 1.25rem; /* Texte d'introduction et titres de niveau 3 */
+  --fs-xl: clamp(1.625rem, 2vw + 1rem, 2.25rem); /* Titres de niveau 2 */
+  --fs-2xl: clamp(2.25rem, 5vw + 1rem, 4rem); /* Titres de niveau 1 */
+
+  /* ---------- Espacements ---------- */
+  --space-1: 0.25rem; /* Très petit espacement */
+  --space-2: 0.5rem; /* Petit espacement */
+  --space-3: 0.75rem; /* Espacement intermédiaire */
+  --space-4: 1rem; /* Espacement moyen */
+  --space-6: 1.5rem; /* Grand espacement */
+  --space-8: 2rem; /* Très grand espacement */
+  --space-12: 3rem; /* Espacement entre sections (mobile) */
+  --space-16: 5rem; /* Espacement entre sections (ordinateur) */
+
+  /* ---------- Formes et profondeur ---------- */
+  --radius-cover: 2px 6px 6px 2px; /* Angles d'une couverture de livre */
+  --radius-control: 0.5rem; /* Angles des champs et boutons */
+  --radius-panel: 1rem; /* Angles des grandes zones (fenêtre modale) */
+  --radius-pill: 999px; /* Angles des pastilles */
+  --shadow-cover: 0 12px 18px -10px rgba(26, 31, 69, 0.55), 0 2px 4px rgba(26, 31, 69, 0.25); /* Ombre d'un livre posé */
+  --shadow-pop: 0 16px 40px rgba(26, 31, 69, 0.28); /* Ombre des éléments flottants */
+  --spine: linear-gradient(90deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0) 6%, rgba(255, 255, 255, 0.22) 8%, rgba(0, 0, 0, 0) 11%); /* Reflet de la tranche */
+
+  /* ---------- Mise en page ---------- */
+  --container: 72rem; /* Largeur maximale du contenu */
+  --gutter: 1.25rem; /* Marge latérale du contenu */
+} /* Fin de la déclaration des variables */

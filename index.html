@@ -1,0 +1,25 @@
+<!doctype html> <!-- Déclare un document HTML5 -->
+<html lang="fr"> <!-- Racine du document, langue française (utile aux lecteurs d'écran) -->
+  <head> <!-- Début des métadonnées -->
+    <meta charset="UTF-8" /> <!-- Encodage des caractères -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Indispensable au responsive -->
+    <title>Biblio+ · Bibliothèque municipale</title> <!-- Titre affiché dans l'onglet -->
+    <meta name="description" content="Parcourez le catalogue de la bibliothèque municipale, vérifiez la disponibilité des livres et réservez en ligne." /> <!-- Description pour les moteurs de recherche -->
+    <meta name="theme-color" content="#1a1f45" /> <!-- Couleur de la barre du navigateur sur mobile -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> <!-- Icône de l'onglet -->
+    <meta property="og:type" content="website" /> <!-- Type de page pour les aperçus de partage -->
+    <meta property="og:title" content="Biblio+ · Bibliothèque municipale" /> <!-- Titre de l'aperçu de partage -->
+    <meta property="og:description" content="Catalogue en ligne, disponibilité des livres et réservation." /> <!-- Description de l'aperçu de partage -->
+    <meta property="og:locale" content="fr_FR" /> <!-- Langue de l'aperçu de partage -->
+  </head> <!-- Fin des métadonnées -->
+  <body> <!-- Début du contenu visible -->
+    <div id="app"></div> <!-- Point d'accroche de l'application Vue -->
+    <noscript>Biblio+ a besoin de JavaScript pour fonctionner. Activez-le dans votre navigateur.</noscript> <!-- Message si JavaScript est désactivé -->
+    <form name="contact" data-netlify="true" hidden> <!-- Formulaire invisible : permet à Netlify de repérer le formulaire de contact -->
+      <input name="name" /> <!-- Champ nom -->
+      <input name="email" /> <!-- Champ e-mail -->
+      <textarea name="message"></textarea> <!-- Champ message -->
+    </form> <!-- Fin du formulaire invisible -->
+    <script type="module" src="/src/main.js"></script> <!-- Point d'entrée JavaScript -->
+  </body> <!-- Fin du contenu visible -->
+</html> <!-- Fin du document -->

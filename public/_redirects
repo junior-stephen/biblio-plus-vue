@@ -1,0 +1,2 @@
+# Règle Netlify : renvoie toutes les URL vers index.html (indispensable pour Vue Router)
+/* /index.html 200

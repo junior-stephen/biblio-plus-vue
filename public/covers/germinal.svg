@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300" role="img" aria-label="Couverture de Germinal">
+  <rect width="200" height="300" fill="#5b1f2e"/>
+  <rect x="10" y="10" width="180" height="280" fill="none" stroke="#f2d6a2" stroke-width="2"/>
+  <g transform="translate(0,10)"><polygon points="100,20 170,130 30,130" fill="#f2d6a2" opacity="0.4"/><polygon points="100,50 150,130 50,130" fill="#f2d6a2" opacity="0.6"/></g>
+  <text x="100" y="185" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#ffffff"><tspan x="100" dy="0">Germinal</tspan></text>
+  <line x1="60" y1="256" x2="140" y2="256" stroke="#f2d6a2" stroke-width="2"/>
+  <text x="100" y="276" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#f2d6a2">Émile Zola</text>
+</svg>

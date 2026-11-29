@@ -1,0 +1,14 @@
+# En-têtes de sécurité appliqués à toutes les pages (Netlify)
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Fichiers générés par Vite : nom changeant à chaque build, cache d'un an
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Couvertures : cache d'un jour
+/covers/*
+  Cache-Control: public, max-age=86400
