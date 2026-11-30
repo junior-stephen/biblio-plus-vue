@@ -1,26 +1,69 @@
 <script setup>
-// Import des outils de réactivité
-import { ref, computed } from 'vue'
+// Import des outils de réactivité et du cycle de vie
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 // Import du bouton réutilisable
 import BaseButton from '@/components/BaseButton.vue'
 // Import de la fonction qui remplace une couverture manquante
 import { onCoverError } from '@/utils/cover'
 
-// Propriété reçue : la liste des livres à faire défiler
-const props = defineProps({ items: { type: Array, required: true } })
+// Propriétés reçues : la liste des livres et le délai entre deux changements (en millisecondes)
+const props = defineProps({
+  items: { type: Array, required: true }, // Livres à faire défiler
+  interval: { type: Number, default: 4000 }, // Délai du défilement automatique
+})
+
+// Les utilisateurs qui réclament moins d'animations ne reçoivent pas de défilement automatique
+const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 // Position du livre affiché (0 = premier)
 const index = ref(0)
+// Texte annoncé aux lecteurs d'écran (rempli seulement après un clic, pour ne pas parler toutes les 4 secondes)
+const announce = ref('')
+// Identifiant de la minuterie du défilement automatique
+let timer = null
 // Livre actuellement affiché
 const current = computed(() => props.items[index.value])
 // Passe au livre suivant (retour au début après le dernier)
 const next = () => (index.value = (index.value + 1) % props.items.length)
 // Passe au livre précédent (retour à la fin avant le premier)
 const prev = () => (index.value = (index.value - 1 + props.items.length) % props.items.length)
+
+// Démarre (ou redémarre) le défilement automatique
+function start() {
+  // Arrête d'abord une éventuelle minuterie en cours
+  stop()
+  // Pas de défilement automatique s'il y a moins de deux livres ou si l'utilisateur veut moins d'animations
+  if (reduceMotion || props.items.length < 2) return
+  // Lance une minuterie qui passe au livre suivant à chaque intervalle
+  timer = setInterval(next, props.interval)
+}
+
+// Arrête le défilement automatique
+function stop() {
+  // Annule la minuterie
+  clearInterval(timer)
+  // Oublie son identifiant
+  timer = null
+}
+
+// Clic sur une flèche (ou touche ← →) : change de livre, annonce le résultat et relance le délai
+function manual(direction) {
+  // Appelle la fonction suivante ou précédente
+  direction > 0 ? next() : prev()
+  // Prépare l'annonce pour les lecteurs d'écran
+  announce.value = 'Livre ' + (index.value + 1) + ' sur ' + props.items.length + ' : ' + current.value.title
+  // Redémarre le délai pour ne pas changer de livre aussitôt après le clic
+  start()
+}
+
+// Au montage du composant, lance le défilement automatique
+onMounted(start)
+// À la destruction du composant, coupe la minuterie pour éviter une fuite mémoire
+onBeforeUnmount(stop)
 </script>
 
 <template>
   <!-- Carrousel affiché seulement s'il y a des livres ; flèches ← → du clavier gérées -->
-  <section v-if="items.length" class="spotlight" aria-roledescription="carrousel" aria-label="Coups de cœur" @keydown.left="prev" @keydown.right="next">
+  <section v-if="items.length" class="spotlight" aria-roledescription="carrousel" aria-label="Coups de cœur" @keydown.left="manual(-1)" @keydown.right="manual(1)">
     <!-- Transition de glissement ; out-in = l'ancienne fiche sort avant l'entrée de la nouvelle -->
     <Transition name="slide" mode="out-in">
       <!-- Fiche courante ; la clé force la transition à chaque changement de livre -->
@@ -44,17 +87,17 @@ const prev = () => (index.value = (index.value - 1 + props.items.length) % props
         </div>
       </article>
     </Transition>
-    <!-- Commandes du carrousel -->
+    <!-- Commandes du carrousel, placées sous le livre -->
     <div class="spotlight__controls">
       <!-- Bouton précédent -->
-      <button type="button" class="spotlight__btn" aria-label="Livre précédent" @click="prev">‹</button>
-      <!-- Position, masquée aux lecteurs d'écran (annoncée plus bas) -->
+      <button type="button" class="spotlight__btn" aria-label="Livre précédent" @click="manual(-1)">‹</button>
+      <!-- Position, masquée aux lecteurs d'écran (annoncée plus bas après un clic) -->
       <span class="spotlight__count" aria-hidden="true">{{ index + 1 }} / {{ items.length }}</span>
       <!-- Bouton suivant -->
-      <button type="button" class="spotlight__btn" aria-label="Livre suivant" @click="next">›</button>
+      <button type="button" class="spotlight__btn" aria-label="Livre suivant" @click="manual(1)">›</button>
     </div>
     <!-- Annonce vocale de la position, lue par les lecteurs d'écran -->
-    <p class="sr-only" aria-live="polite">Livre {{ index + 1 }} sur {{ items.length }} : {{ current?.title }}</p>
+    <p class="sr-only" aria-live="polite">{{ announce }}</p>
   </section>
 </template>
 

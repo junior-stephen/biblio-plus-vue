@@ -26,8 +26,8 @@ const favorites = useFavoritesStore()
 const query = ref('')
 // Catégories existantes, sans doublons
 const categories = computed(() => [...new Set(books.value.map((b) => b.category))])
-// Les cinq premiers livres présentés dans le carrousel
-const highlights = computed(() => books.value.slice(0, 5))
+// Les huit premiers livres présentés dans le carrousel
+const highlights = computed(() => books.value.slice(0, 8))
 // Quatre livres disponibles à l'emprunt
 const available = computed(() => books.value.filter((b) => b.available).slice(0, 4))
 // Trois couvertures pour l'éventail décoratif du bandeau

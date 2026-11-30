@@ -4,6 +4,8 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 // Import du plugin qui permet à Vite de comprendre les fichiers .vue
 import vue from '@vitejs/plugin-vue'
+// Import du plugin qui ajoute les Vue DevTools directement dans la page
+import VueDevTools from 'vite-plugin-vue-devtools'
 
 // Export de la configuration par défaut de Vite
 export default defineConfig({
@@ -11,6 +13,8 @@ export default defineConfig({
   plugins: [
     // Active la prise en charge des composants monofichiers (.vue)
     vue(),
+    // Active les DevTools (doit venir après vue() pour inspecter les composants)
+    VueDevTools(),
   ],
   // Section de configuration de la résolution des imports
   resolve: {
