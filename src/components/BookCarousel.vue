@@ -91,8 +91,6 @@ onBeforeUnmount(stop)
     <div class="spotlight__controls">
       <!-- Bouton précédent -->
       <button type="button" class="spotlight__btn" aria-label="Livre précédent" @click="manual(-1)">‹</button>
-      <!-- Position, masquée aux lecteurs d'écran (annoncée plus bas après un clic) -->
-      <span class="spotlight__count" aria-hidden="true">{{ index + 1 }} / {{ items.length }}</span>
       <!-- Bouton suivant -->
       <button type="button" class="spotlight__btn" aria-label="Livre suivant" @click="manual(1)">›</button>
     </div>
@@ -123,8 +121,6 @@ onBeforeUnmount(stop)
 /* Boutons précédent et suivant */
 .spotlight__btn { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; font-size: 1.75rem; line-height: 1; color: var(--color-on-dark); background: transparent; border: 2px solid var(--color-on-dark-muted); border-radius: 50%; } /* Ronds contour clair */
 .spotlight__btn:hover { color: var(--color-accent-contrast); background: var(--color-accent); border-color: var(--color-accent); } /* Survol safran */
-/* Indication de position */
-.spotlight__count { min-width: 3.5rem; text-align: center; color: var(--color-on-dark-muted); } /* Texte atténué */
 /* Entrée et sortie : animation de l'opacité et de la position */
 .slide-enter-active, .slide-leave-active { transition: opacity 0.3s ease, transform 0.3s ease; } /* Durée de 0,3 s */
 /* Début de l'entrée : invisible et décalé vers la droite */
