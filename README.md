@@ -2,7 +2,7 @@
 
 Site de la bibliothèque municipale — Vue 3, Vite, Vue Router, Pinia.
 
-**URL du site déployé :** _à compléter (https://xxxx.netlify.app)_
+**URL du site déployé :** # (https://biblio-plus-vue-b3kb.netlify.app/)
 
 ## Démarrer
 
@@ -39,6 +39,3 @@ Le fichier `public/_redirects` renvoie toutes les URL vers `index.html` (nécess
 | Bonnes pratiques | | |
 | SEO | | |
 
-## Difficultés rencontrées
-
-_à compléter_
